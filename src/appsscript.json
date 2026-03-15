@@ -1,0 +1,14 @@
+{
+  "timeZone": "Africa/Maputo",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "dependencies": {
+    "libraries": [
+      {
+        "userSymbol": "GeologyLib",
+        "libraryId": "1cCt4YE5RJn0Ow4vDExwJ5VcASWW-UfgiIFBQt5eFk0dxnU4yP3LKBpx2",
+        "version": "5"
+      }
+    ]
+  }
+}

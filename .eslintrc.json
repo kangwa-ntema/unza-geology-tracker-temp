@@ -1,0 +1,33 @@
+{
+  "env": {
+    "es2021": true,
+    "node": true
+  },
+  "extends": ["eslint:recommended", "prettier"],
+  "parserOptions": {
+    "ecmaVersion": 2021,
+    "sourceType": "module"
+  },
+  "globals": {
+    "SpreadsheetApp": "readonly",
+    "DriveApp": "readonly",
+    "DocumentApp": "readonly",
+    "GmailApp": "readonly",
+    "CalendarApp": "readonly",
+    "UrlFetchApp": "readonly",
+    "Utilities": "readonly",
+    "Logger": "readonly",
+    "console": "readonly",
+    "PropertiesService": "readonly",
+    "CacheService": "readonly",
+    "LockService": "readonly",
+    "ScriptApp": "readonly",
+    "Session": "readonly",
+    "HtmlService": "readonly",
+    "ContentService": "readonly"
+  },
+  "rules": {
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-undef": "error"
+  }
+}

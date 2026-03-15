@@ -1,0 +1,19 @@
+# clasp files
+.clasp.json
+.clasprc.json
+.clasp.json.example
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# environment
+.env
+.env.local
