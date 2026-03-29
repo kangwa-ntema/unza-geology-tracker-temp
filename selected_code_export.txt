@@ -1,26 +1,19 @@
 ========================================
 REPO: scholarscript_-_unza_school_of_mines_(geology_temp)
-DATE: Sun Mar 15 07:54:25 PM CAT 2026
+DATE: Sat Mar 21 10:11:01 PM CAT 2026
 ========================================
 
 // FILE: 01_Config.js
 // ==============================================
-// 01_Config.gs
+// 01_Config.gs (or whatever your thin template file is called)
 
 // ==============================================
-// ULTRA-THIN TEMPLATE - ONE FILE TO RULE THEM ALL
+// ULTRA-THIN TEMPLATE - ONE FILE
 // UNZA Geology Tracker - School of Mines
 // ==============================================
 
-const LIBRARY_ID = '1cCt4YE5RJn0Ow4vDExwJ5VcASWW-UfgiIFBQt5eFk0dxnU4yP3LKBpx2';
-let GeologyLib;
-
-try {
-  GeologyLib = LIBRARY_ID;
-  console.log('✅ Library loaded');
-} catch (e) {
-  console.error('❌ Library failed to load:', e);
-}
+// NOTE: The GeologyLib variable is automatically available when the library is linked
+// You DO NOT need to declare it - it's provided by Apps Script
 
 // ==============================================
 // SINGLE onOpen FUNCTION
@@ -30,19 +23,44 @@ function onOpen() {
   const ui = SpreadsheetApp.getUi();
   const props = PropertiesService.getScriptProperties();
 
-  if (!GeologyLib) {
+  // Check if library is loaded and has the expected function
+  const isLibraryLoaded =
+    typeof GeologyLib !== 'undefined' &&
+    GeologyLib !== null &&
+    typeof GeologyLib.createFullMenu === 'function';
+
+  if (!isLibraryLoaded) {
+    const LIBRARY_ID = '1cCt4YE5RJn0Ow4vDExwJ5VcASWW-UfgiIFBQt5eFk0dxnU4yP3LKBpx2';
     ui.alert(
-      '⚠️ Library Error',
-      'Could not load Geology Tracker library. Please contact support.',
+      '⚠️ Library Not Found',
+      'The Geology Tracker library is not linked.\n\n' +
+        'Please set up the library:\n\n' +
+        '1. Go to Extensions → Apps Script\n' +
+        '2. Click "Libraries" in left sidebar\n' +
+        '3. Add Library ID: ' +
+        LIBRARY_ID +
+        '\n' +
+        '4. Set Identifier to: GeologyLib\n' +
+        '5. Select the latest version (v0.15.4)\n' +
+        '6. Click Add\n' +
+        '7. Refresh this spreadsheet',
       ui.ButtonSet.OK
     );
+
+    // Show minimal fallback menu with setup instruction
+    ui.createMenu('⛏️ UNZA Geology Tracker')
+      .addItem('🔧 Setup Library', 'showLibrarySetup')
+      .addToUi();
     return;
   }
 
-  // Check library status
-  if (typeof GeologyLib.checkLibraryStatus === 'function') {
-    const status = GeologyLib.checkLibraryStatus();
-    console.log('📚 Library status:', status);
+  // Create full menu using library
+  try {
+    GeologyLib.createFullMenu();
+    console.log('✅ Full menu created from library');
+  } catch (e) {
+    console.error('❌ Failed to create menu:', e);
+    ui.alert('Error', 'Failed to create menu: ' + e.toString(), ui.ButtonSet.OK);
   }
 
   // Show welcome message on first open
@@ -55,171 +73,283 @@ function onOpen() {
     );
     props.setProperty('firstOpen', 'false');
   }
+}
 
-  // Create menu using library's menu function
-  if (typeof GeologyLib.createFullMenu === 'function') {
-    GeologyLib.createFullMenu();
-  } else {
-    // Fallback menu if library function not available
-    ui.createMenu('⛏️ UNZA Geology Tracker')
-      .addItem('📊 My Dashboard', 'showUNZADashboard')
-      .addItem('📈 My GPA', 'showGPADetails')
-      .addItem('👤 My Profile', 'showProfileEditor')
-      .addToUi();
-  }
+// Helper function to show library setup instructions
+function showLibrarySetup() {
+  const ui = SpreadsheetApp.getUi();
+  const LIBRARY_ID = '1cCt4YE5RJn0Ow4vDExwJ5VcASWW-UfgiIFBQt5eFk0dxnU4yP3LKBpx2';
+  ui.alert(
+    '🔧 Library Setup Instructions',
+    '1. Go to Extensions → Apps Script\n' +
+      '2. Click "Libraries" in the left sidebar\n' +
+      '3. Add this Library ID:\n' +
+      '   ' +
+      LIBRARY_ID +
+      '\n' +
+      '4. Set Identifier to: GeologyLib\n' +
+      '5. Select the latest version (v0.15.3)\n' +
+      '6. Click Add\n' +
+      '7. Refresh this spreadsheet',
+    ui.ButtonSet.OK
+  );
 }
 
 // ==============================================
-// ALL MENU FUNCTIONS - Just pass through to library
+// PASSTHROUGH FUNCTIONS - All just call library
 // ==============================================
+
 function showUNZADashboard() {
-  GeologyLib?.showUNZADashboard();
-}
-function showGPADetails() {
-  GeologyLib?.showGPADetails();
-}
-function showProfileEditor() {
-  GeologyLib?.showProfileEditor();
-}
-function viewProfile() {
-  GeologyLib?.viewProfile();
-}
-function showProgramRequirements() {
-  GeologyLib?.showProgramRequirements();
-}
-function checkGraduationReadiness() {
-  GeologyLib?.checkGraduationReadiness();
-}
-function viewAllCourses() {
-  GeologyLib?.viewAllCourses();
-}
-function addCourse() {
-  GeologyLib?.addCourse();
-}
-function viewAssessments() {
-  GeologyLib?.viewAssessments();
-}
-function addAssessment() {
-  GeologyLib?.addAssessment();
-}
-function showCourseProgress() {
-  GeologyLib?.showCourseProgress();
-}
-function viewGrades() {
-  GeologyLib?.viewGrades();
-}
-function enterGrades() {
-  GeologyLib?.enterGrades();
-}
-function viewCertifications() {
-  GeologyLib?.viewCertifications();
-}
-function addCertification() {
-  GeologyLib?.addCertification();
-}
-function checkCertExpiry() {
-  GeologyLib?.checkCertExpiry();
-}
-function viewTraining() {
-  GeologyLib?.viewTraining();
-}
-function addTraining() {
-  GeologyLib?.addTraining();
-}
-function trackTrainingHours() {
-  GeologyLib?.trackTrainingHours();
-}
-function viewExpenses() {
-  GeologyLib?.viewExpenses();
-}
-function addExpense() {
-  GeologyLib?.addExpense();
-}
-function spendingAnalysis() {
-  GeologyLib?.spendingAnalysis();
-}
-function viewFeeStructure() {
-  GeologyLib?.viewFeeStructure();
-}
-function showTodaysSchedule() {
-  GeologyLib?.showTodaysSchedule();
-}
-function showWeeklySchedule() {
-  GeologyLib?.showWeeklySchedule();
-}
-function viewFullTimetable() {
-  GeologyLib?.viewFullTimetable();
-}
-function showUpcomingDeadlines() {
-  GeologyLib?.showUpcomingDeadlines();
-}
-function viewStudySessions() {
-  GeologyLib?.viewStudySessions();
-}
-function addStudySession() {
-  GeologyLib?.addStudySession();
-}
-function addDueDate() {
-  GeologyLib?.addDueDate();
-}
-function uploadScript() {
-  GeologyLib?.uploadScript();
-}
-function openFolders() {
-  GeologyLib?.openFolders();
-}
-function searchDocuments() {
-  GeologyLib?.searchDocuments();
-}
-function createUNZAReport() {
-  GeologyLib?.createUNZAReport();
-}
-function emailProgressReport() {
-  GeologyLib?.emailProgressReport();
-}
-function initializeCompleteSystem() {
-  GeologyLib?.initializeCompleteSystem();
-}
-function softReset() {
-  GeologyLib?.softReset();
-}
-function nukeSystem() {
-  GeologyLib?.nukeSystem();
-}
-function showHiddenTables() {
-  GeologyLib?.showHiddenTables();
-}
-function hideDatabaseTables() {
-  GeologyLib?.hideDatabaseTables();
-}
-function showNormalizedTables() {
-  GeologyLib?.showNormalizedTables();
-}
-function showVersion() {
-  GeologyLib?.showVersion();
-}
-function viewChangelog() {
-  GeologyLib?.viewChangelog();
-}
-function showHelp() {
-  GeologyLib?.showHelp();
+  if (GeologyLib?.showUNZADashboard) GeologyLib.showUNZADashboard();
+  else showLibraryError('showUNZADashboard');
 }
 
-// Test functions
+function showGPADetails() {
+  if (GeologyLib?.showGPADetails) GeologyLib.showGPADetails();
+  else showLibraryError('showGPADetails');
+}
+
+function showProgramRequirements() {
+  if (GeologyLib?.showProgramRequirements) GeologyLib.showProgramRequirements();
+  else showLibraryError('showProgramRequirements');
+}
+
+function checkGraduationReadiness() {
+  if (GeologyLib?.checkGraduationReadiness) GeologyLib.checkGraduationReadiness();
+  else showLibraryError('checkGraduationReadiness');
+}
+
+function showProfileEditor() {
+  if (GeologyLib?.showProfileEditor) GeologyLib.showProfileEditor();
+  else showLibraryError('showProfileEditor');
+}
+
+function viewProfile() {
+  if (GeologyLib?.viewProfile) GeologyLib.viewProfile();
+  else showLibraryError('viewProfile');
+}
+
+function viewAllCourses() {
+  if (GeologyLib?.viewAllCourses) GeologyLib.viewAllCourses();
+  else showLibraryError('viewAllCourses');
+}
+
+function addCourse() {
+  if (GeologyLib?.addCourse) GeologyLib.addCourse();
+  else showLibraryError('addCourse');
+}
+
+function viewAssessments() {
+  if (GeologyLib?.viewAssessments) GeologyLib.viewAssessments();
+  else showLibraryError('viewAssessments');
+}
+
+function addAssessment() {
+  if (GeologyLib?.addAssessment) GeologyLib.addAssessment();
+  else showLibraryError('addAssessment');
+}
+
+function showCourseProgress() {
+  if (GeologyLib?.showCourseProgress) GeologyLib.showCourseProgress();
+  else showLibraryError('showCourseProgress');
+}
+
+function viewGrades() {
+  if (GeologyLib?.viewGrades) GeologyLib.viewGrades();
+  else showLibraryError('viewGrades');
+}
+
+function enterGrades() {
+  if (GeologyLib?.enterGrades) GeologyLib.enterGrades();
+  else showLibraryError('enterGrades');
+}
+
+function viewCertifications() {
+  if (GeologyLib?.viewCertifications) GeologyLib.viewCertifications();
+  else showLibraryError('viewCertifications');
+}
+
+function addCertification() {
+  if (GeologyLib?.addCertification) GeologyLib.addCertification();
+  else showLibraryError('addCertification');
+}
+
+function checkCertExpiry() {
+  if (GeologyLib?.checkCertExpiry) GeologyLib.checkCertExpiry();
+  else showLibraryError('checkCertExpiry');
+}
+
+function viewTraining() {
+  if (GeologyLib?.viewTraining) GeologyLib.viewTraining();
+  else showLibraryError('viewTraining');
+}
+
+function addTraining() {
+  if (GeologyLib?.addTraining) GeologyLib.addTraining();
+  else showLibraryError('addTraining');
+}
+
+function trackTrainingHours() {
+  if (GeologyLib?.trackTrainingHours) GeologyLib.trackTrainingHours();
+  else showLibraryError('trackTrainingHours');
+}
+
+function viewExpenses() {
+  if (GeologyLib?.viewExpenses) GeologyLib.viewExpenses();
+  else showLibraryError('viewExpenses');
+}
+
+function addExpense() {
+  if (GeologyLib?.addExpense) GeologyLib.addExpense();
+  else showLibraryError('addExpense');
+}
+
+function spendingAnalysis() {
+  if (GeologyLib?.spendingAnalysis) GeologyLib.spendingAnalysis();
+  else showLibraryError('spendingAnalysis');
+}
+
+function viewFeeStructure() {
+  if (GeologyLib?.viewFeeStructure) GeologyLib.viewFeeStructure();
+  else showLibraryError('viewFeeStructure');
+}
+
+function showTodaysSchedule() {
+  if (GeologyLib?.showTodaysSchedule) GeologyLib.showTodaysSchedule();
+  else showLibraryError('showTodaysSchedule');
+}
+
+function showWeeklySchedule() {
+  if (GeologyLib?.showWeeklySchedule) GeologyLib.showWeeklySchedule();
+  else showLibraryError('showWeeklySchedule');
+}
+
+function viewFullTimetable() {
+  if (GeologyLib?.viewFullTimetable) GeologyLib.viewFullTimetable();
+  else showLibraryError('viewFullTimetable');
+}
+
+function showUpcomingDeadlines() {
+  if (GeologyLib?.showUpcomingDeadlines) GeologyLib.showUpcomingDeadlines();
+  else showLibraryError('showUpcomingDeadlines');
+}
+
+function viewStudySessions() {
+  if (GeologyLib?.viewStudySessions) GeologyLib.viewStudySessions();
+  else showLibraryError('viewStudySessions');
+}
+
+function addStudySession() {
+  if (GeologyLib?.addStudySession) GeologyLib.addStudySession();
+  else showLibraryError('addStudySession');
+}
+
+function addDueDate() {
+  if (GeologyLib?.addDueDate) GeologyLib.addDueDate();
+  else showLibraryError('addDueDate');
+}
+
+function uploadScript() {
+  if (GeologyLib?.uploadScript) GeologyLib.uploadScript();
+  else showLibraryError('uploadScript');
+}
+
+function openFolders() {
+  if (GeologyLib?.openFolders) GeologyLib.openFolders();
+  else showLibraryError('openFolders');
+}
+
+function searchDocuments() {
+  if (GeologyLib?.searchDocuments) GeologyLib.searchDocuments();
+  else showLibraryError('searchDocuments');
+}
+
+function createUNZAReport() {
+  if (GeologyLib?.createUNZAReport) GeologyLib.createUNZAReport();
+  else showLibraryError('createUNZAReport');
+}
+
+function emailProgressReport() {
+  if (GeologyLib?.emailProgressReport) GeologyLib.emailProgressReport();
+  else showLibraryError('emailProgressReport');
+}
+
+function initializeCompleteSystem() {
+  if (GeologyLib?.initializeCompleteSystem) GeologyLib.initializeCompleteSystem();
+  else showLibraryError('initializeCompleteSystem');
+}
+
+function softReset() {
+  if (GeologyLib?.softReset) GeologyLib.softReset();
+  else showLibraryError('softReset');
+}
+
+function nukeSystem() {
+  if (GeologyLib?.nukeSystem) GeologyLib.nukeSystem();
+  else showLibraryError('nukeSystem');
+}
+
+function showHiddenTables() {
+  if (GeologyLib?.showHiddenTables) GeologyLib.showHiddenTables();
+  else showLibraryError('showHiddenTables');
+}
+
+function hideDatabaseTables() {
+  if (GeologyLib?.hideDatabaseTables) GeologyLib.hideDatabaseTables();
+  else showLibraryError('hideDatabaseTables');
+}
+
+function showNormalizedTables() {
+  if (GeologyLib?.showNormalizedTables) GeologyLib.showNormalizedTables();
+  else showLibraryError('showNormalizedTables');
+}
+
+function showVersion() {
+  if (GeologyLib?.showVersion) GeologyLib.showVersion();
+  else showLibraryError('showVersion');
+}
+
+function viewChangelog() {
+  if (GeologyLib?.viewChangelog) GeologyLib.viewChangelog();
+  else showLibraryError('viewChangelog');
+}
+
+function showHelp() {
+  if (GeologyLib?.showHelp) GeologyLib.showHelp();
+  else showLibraryError('showHelp');
+}
+
 function testLibraryConnection() {
-  GeologyLib?.testLibraryConnection();
+  if (GeologyLib?.testLibraryConnection) GeologyLib.testLibraryConnection();
+  else showLibraryError('testLibraryConnection');
 }
+
 function runAllTemplateTests() {
-  GeologyLib?.runAllTemplateTests();
+  if (GeologyLib?.runAllTemplateTests) GeologyLib.runAllTemplateTests();
+  else showLibraryError('runAllTemplateTests');
 }
+
 function showLibraryDiagnostic() {
-  GeologyLib?.showLibraryDiagnostic();
+  if (GeologyLib?.showLibraryDiagnostic) GeologyLib.showLibraryDiagnostic();
+  else showLibraryError('showLibraryDiagnostic');
 }
+
 function fixLibraryConnection() {
-  GeologyLib?.fixLibraryConnection();
+  if (GeologyLib?.fixLibraryConnection) GeologyLib.fixLibraryConnection();
+  else showLibraryError('fixLibraryConnection');
 }
+
 function forceLibraryReload() {
-  GeologyLib?.forceLibraryReload();
+  if (GeologyLib?.forceLibraryReload) GeologyLib.forceLibraryReload();
+  else showLibraryError('forceLibraryReload');
+}
+
+function showLibraryError(functionName) {
+  SpreadsheetApp.getUi().alert(
+    '⚠️ Library Error',
+    `Function "${functionName}" not available.\n\nPlease check your library connection.`,
+    SpreadsheetApp.getUi().ButtonSet.OK
+  );
 }
 
 console.log('✅ Thin template loaded');
